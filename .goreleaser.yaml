@@ -6,6 +6,7 @@ version: 2
 before:
   hooks:
     - go mod download
+    - go mod verify
     - bun install --frozen-lockfile
     - bun run build
 
@@ -14,24 +15,43 @@ builds:
     binary: oneoff
     env:
       - CGO_ENABLED=0
+    # Every OS and architecture the code compiles for; goreleaser drops the
+    # pairs Go has no port for (darwin/386, windows/riscv64, ...).
     goos:
       - linux
-      - windows
       - darwin
+      - windows
+      - freebsd
+      - openbsd
+      - netbsd
     goarch:
       - amd64
       - arm64
+      - "386"
       - arm
+      - riscv64
+      - ppc64le
+      - s390x
+      - loong64
     goarm:
       - "6"
       - "7"
+    # modernc.org/libc and modernc.org/sqlite (the SQLite driver) do not build
+    # on these targets: freebsd 32-bit (libc_freebsd.go type mismatches),
+    # netbsd everywhere (sqlite lib: missing mutex fields / no port), and
+    # openbsd outside amd64/arm64 (no sqlite lib port).
     ignore:
-      - goos: windows
+      - goos: freebsd
+        goarch: "386"
+      - goos: freebsd
         goarch: arm
-      - goos: windows
-        goarch: arm64
-      - goos: darwin
+      - goos: openbsd
+        goarch: "386"
+      - goos: openbsd
         goarch: arm
+      - goos: openbsd
+        goarch: riscv64
+      - goos: netbsd
     ldflags:
       - -s -w
       - -X main.version={{.Version}}
@@ -40,6 +60,7 @@ builds:
       - -X main.builtBy=goreleaser
     flags:
       - -trimpath
+    mod_timestamp: "{{ .CommitTimestamp }}"
 
 archives:
   - id: default
@@ -116,15 +137,73 @@ checksum:
   name_template: checksums.txt
   algorithm: sha256
 
+# Source tarball, so the source SBOM below has something to describe.
+source:
+  enabled: true
+  name_template: "{{ .ProjectName }}_{{ .Version }}_source"
+
+# SBOMs (SPDX, via syft) for every archive and for the source tarball.
 sboms:
   - id: archive
     artifacts: archive
-    documents:
-      - '${artifact}_{{- tolower .Os }}_{{- if eq .Arch "386" }}i386{{- else }}{{ .Arch }}{{ end }}{{- if .Arm }}v{{ .Arm }}{{ end }}_sbom.spdx.json'
   - id: source
     artifacts: source
-    documents:
-      - '${artifact}_{{- tolower .Os }}_{{- if eq .Arch "386" }}i386{{- else }}{{ .Arch }}{{ end }}{{- if .Arm }}v{{ .Arm }}{{ end }}_src_sbom.spdx.json'
+
+# Keyless cosign signature over checksums.txt, which covers every archive and
+# SBOM. The bundle holds the signature, the Fulcio certificate and the
+# transparency log entry:
+#
+#   cosign verify-blob --bundle checksums.txt.sigstore.json \
+#     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+#     --certificate-identity-regexp '^https://github.com/meysam81/oneoff/' \
+#     checksums.txt
+signs:
+  - id: checksums
+    cmd: cosign
+    artifacts: checksum
+    signature: "${artifact}.sigstore.json"
+    args:
+      - sign-blob
+      - --yes
+      - --bundle=${signature}
+      - ${artifact}
+    output: true
+
+homebrew_casks:
+  - name: oneoff
+    repository:
+      owner: meysam81
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    homepage: https://github.com/meysam81/oneoff
+    description: Run an HTTP call, shell script or Docker container once, at a set time. One Go binary with a web UI and SQLite; no Redis or external queue.
+    license: Apache-2.0
+    # Homebrew quarantines unsigned binaries on macOS; without this the first
+    # run is blocked by Gatekeeper.
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/oneoff"]
+          end
+    caveats: |
+      Documentation:
+        https://github.com/meysam81/oneoff
+
+# Binary package for Nix, same model as the brew tap: goreleaser renders
+# pkgs/oneoff/default.nix (fetchurl of the release archives) into
+# meysam81/nur: `nix run github:meysam81/nur#oneoff`. Needs nix-hash on PATH
+# (install-nix-action in ci.yml).
+nix:
+  - name: oneoff
+    repository:
+      owner: meysam81
+      name: nur
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    homepage: https://github.com/meysam81/oneoff
+    description: Run an HTTP call, shell script or Docker container once, at a set time. One Go binary with a web UI and SQLite; no Redis or external queue.
+    license: asl20
+    commit_msg_template: Nix package update for {{ .ProjectName }} version {{ .Tag }}
 
 milestones:
   - close: true

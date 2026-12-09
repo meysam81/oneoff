@@ -146,8 +146,12 @@ source:
 sboms:
   - id: archive
     artifacts: archive
+    documents:
+      - '${artifact}_{{- tolower .Os }}_{{- if eq .Arch "386" }}i386{{- else }}{{ .Arch }}{{ end }}{{- if .Arm }}v{{ .Arm }}{{ end }}_sbom.spdx.json'
   - id: source
     artifacts: source
+    documents:
+      - "${artifact}.sbom.spdx.json"
 
 # Keyless cosign signature over checksums.txt, which covers every archive and
 # SBOM. The bundle holds the signature, the Fulcio certificate and the

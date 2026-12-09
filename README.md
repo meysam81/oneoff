@@ -174,10 +174,11 @@ job is not rescheduled (an HTTP job does retry its request up to 3 times, 2 seco
 the same run). For recurring work, use `cron` or a systemd timer; for retries and dependencies,
 use a task queue (Celery, for example) or a workflow engine (Airflow, for example).
 
-## Contributing
+## Contributing and security
 
 Bug reports and fixes are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) covers building from source
-and how the code is laid out. The project site is [tryoneoff.com](https://tryoneoff.com/).
+and how the code is laid out. Please report vulnerabilities privately, as
+[SECURITY.md](SECURITY.md) describes. The project site is [tryoneoff.com](https://tryoneoff.com/).
 
 ## License
 

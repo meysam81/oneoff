@@ -187,4 +187,5 @@ and how the code is laid out. Please report vulnerabilities privately, as
 ---
 
 If OneOff saved you from setting up a queue for one webhook, a
-[star](https://github.com/meysam81/oneoff) helps other people find it.
+[star](https://github.com/meysam81/oneoff) helps other people find it. If you want to back the
+work, you can [sponsor it](https://github.com/sponsors/meysam81).

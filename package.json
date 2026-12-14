@@ -22,6 +22,7 @@
   "private": true,
   "scripts": {
     "build": "vite build",
+    "e2e": "e2e/run.sh",
     "start": "vite",
     "store": "STORE=1 e2e/run.sh e2e/store.spec.ts"
   },

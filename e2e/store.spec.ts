@@ -284,7 +284,6 @@ test("store images", async ({ page, request }) => {
   await pick("Tags", "production");
   await page.keyboard.press("Escape"); // closes the tag list, not the dialog
   await expect(page.locator(".n-base-select-menu:visible")).toHaveCount(0);
-  // Typing into the configuration fields below hangs the page (see the PR), so they stay untouched.
   await dialog
     .locator(".n-scrollbar-container")
     .first()

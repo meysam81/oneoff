@@ -48,7 +48,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from "vue";
+import { ref, toRaw, watch } from "vue";
 
 var props = defineProps({
   modelValue: Object,
@@ -100,7 +100,9 @@ watch(
     return props.modelValue;
   },
   function onModelValueChange(newVal) {
-    if (newVal) {
+    // The parent hands back the config this component just emitted: reading it
+    // again would swap config for a copy, emit that, and loop on every keystroke.
+    if (newVal && toRaw(newVal) !== toRaw(config.value)) {
       initializeFromProps();
     }
   },

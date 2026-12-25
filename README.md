@@ -154,16 +154,18 @@ for one job to finish before the next one starts.
 ## Verify the download
 
 Each release has a keyless [cosign](https://docs.sigstore.dev/cosign/system_config/installation/)
-signature and certificate for the binary, named after the archive (`oneoff_linux_amd64.sig` and
-`oneoff_linux_amd64.pem`), and an SPDX SBOM. Download those two files next to the unpacked
-`oneoff` and check it:
+signature over `checksums.txt`, which lists the hash of every archive and SPDX SBOM. The signature
+is `checksums.txt.sigstore.json`. Verify the list, then the download:
 
 ```sh
-cosign verify-blob oneoff \
-  --certificate oneoff_linux_amd64.pem --signature oneoff_linux_amd64.sig \
+cosign verify-blob --bundle checksums.txt.sigstore.json \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp 'https://github.com/meysam81/oneoff/\.github/workflows/ci\.yml@.*'
+  --certificate-identity-regexp 'https://github.com/meysam81/oneoff/\.github/workflows/ci\.yml@.*' \
+  checksums.txt
+sha256sum --ignore-missing -c checksums.txt
 ```
+
+Releases up to v1.1.1 have a `.sig` and a `.pem` per binary instead.
 
 ## When to use it, and when not to
 

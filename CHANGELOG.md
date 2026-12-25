@@ -1,5 +1,72 @@
 # Changelog
 
+## [1.1.2](https://github.com/meysam81/oneoff/compare/v1.1.1...v1.1.2) (2026-12-25)
+
+
+### Features
+
+* **landing:** a sponsor link in the footer ([#75](https://github.com/meysam81/oneoff/issues/75)) ([041562d](https://github.com/meysam81/oneoff/commit/041562d14888079bc3c389d05aca4eda85b64fa5))
+
+
+### Bug Fixes
+
+* account for immediate watch execution ([ee5f39a](https://github.com/meysam81/oneoff/commit/ee5f39aa75aef0b79473a5f6e35320d5c18f6d69))
+* add built by meysam to the footer ([04c098c](https://github.com/meysam81/oneoff/commit/04c098cf3c7fdd7e37f3e4389b42d0169f48a231))
+* correctly identify the platform using vue islands ([7cf5b3a](https://github.com/meysam81/oneoff/commit/7cf5b3a212b23f0dba8bab14ba92bfde0d7e823f))
+* **deps-security:** update module github.com/andybalholm/brotli to v1.2.7 [security] ([#68](https://github.com/meysam81/oneoff/issues/68)) ([055e708](https://github.com/meysam81/oneoff/commit/055e7082b967fa76f16ecaeb3e65bfb909da30c9))
+* **deps-security:** update module github.com/klauspost/compress to v1.20.2 [security] ([#61](https://github.com/meysam81/oneoff/issues/61)) ([6e15579](https://github.com/meysam81/oneoff/commit/6e155799cdf8c5f834630c66e239590b588400e3))
+* **deps-security:** update module github.com/refraction-networking/utls to v1.8.2 [security] ([#62](https://github.com/meysam81/oneoff/issues/62)) ([e9c6d41](https://github.com/meysam81/oneoff/commit/e9c6d41a0f532bbe2de1f8cb60d331e7b879f36e))
+* **deps-security:** update module golang.org/x/crypto to v0.59.0 [security] ([#70](https://github.com/meysam81/oneoff/issues/70)) ([b1c9c37](https://github.com/meysam81/oneoff/commit/b1c9c37f4af07333ece1266083d597a72413dcc1))
+* **deps-security:** update module golang.org/x/net to v0.62.0 [security] ([#64](https://github.com/meysam81/oneoff/issues/64)) ([a167f34](https://github.com/meysam81/oneoff/commit/a167f34c17cb940400912817fce575521876391a))
+* **deps-security:** update module golang.org/x/net to v0.64.0 [security] ([#74](https://github.com/meysam81/oneoff/issues/74)) ([f510828](https://github.com/meysam81/oneoff/commit/f510828f55aa936a2055dd3563ec17779dfed2be))
+* typing in a job's configuration no longer hangs the page ([#81](https://github.com/meysam81/oneoff/issues/81)) ([5d6893d](https://github.com/meysam81/oneoff/commit/5d6893d1f384d104ab296ef94c4ea93072374236))
+* updat broken header links in other pages ([bb53abc](https://github.com/meysam81/oneoff/commit/bb53abcdfb970496b6b20cbc16ce1d5700f73a48))
+
+
+### Build & Dependencies
+
+* **deps:** update actions/cache action to v6 ([#58](https://github.com/meysam81/oneoff/issues/58)) ([1e2eac0](https://github.com/meysam81/oneoff/commit/1e2eac03a96906e7f7cc1b9e7097ba06478455e1))
+* **deps:** update actions/checkout action to v7 ([#83](https://github.com/meysam81/oneoff/issues/83)) ([615a352](https://github.com/meysam81/oneoff/commit/615a35261a8de1e04a09948c16a1377cc1ae5db0))
+* **deps:** update dependency @vicons/ionicons5 to ^0.13.0 ([#8](https://github.com/meysam81/oneoff/issues/8)) ([a47ec6d](https://github.com/meysam81/oneoff/commit/a47ec6d13fcd2a559dd73863df3319f69af7c2dd))
+* **deps:** update dependency @vitejs/plugin-vue to v6 ([#11](https://github.com/meysam81/oneoff/issues/11)) ([4b5c3fd](https://github.com/meysam81/oneoff/commit/4b5c3fdd3e14aee02934a6eb36dcee6b1e586aef))
+* **deps:** update dependency unplugin-auto-import to ^0.19.0 ([#15](https://github.com/meysam81/oneoff/issues/15)) ([d8960ab](https://github.com/meysam81/oneoff/commit/d8960aba63086ec9f2dedf7e78fc17ca5bfe6604))
+* **deps:** update dependency unplugin-vue-components to ^0.28.0 ([#16](https://github.com/meysam81/oneoff/issues/16)) ([9cb5897](https://github.com/meysam81/oneoff/commit/9cb5897164cd3049eac71717d5f817458379fb0d))
+* **deps:** update go module directive to v1.27.5 ([#78](https://github.com/meysam81/oneoff/issues/78)) ([579816b](https://github.com/meysam81/oneoff/commit/579816bb9034bbe5c76de2f53efd10f3e6892419))
+* **deps:** update module github.com/caarlos0/env/v11 to v11.4.2 ([#59](https://github.com/meysam81/oneoff/issues/59)) ([46b00d1](https://github.com/meysam81/oneoff/commit/46b00d1bb2dde1a1da852a16e080dfdeffd95465))
+* **deps:** update module github.com/golang-migrate/migrate/v4 to v4.20.1 ([#54](https://github.com/meysam81/oneoff/issues/54)) ([c30508d](https://github.com/meysam81/oneoff/commit/c30508d60cbe98b78358ffe1b31c3ca41015c18b))
+* **deps:** update module github.com/imroc/req/v3 to v3.61.0 ([#50](https://github.com/meysam81/oneoff/issues/50)) ([f651afc](https://github.com/meysam81/oneoff/commit/f651afc2d90ab64382ddf2fcd09c81c3aabc8914))
+* **deps:** update module github.com/rs/zerolog to v1.35.1 ([#56](https://github.com/meysam81/oneoff/issues/56)) ([ecefa7b](https://github.com/meysam81/oneoff/commit/ecefa7b28c05e2b59a7b53b26fb07675055e7ccd))
+* **deps:** update module github.com/urfave/cli/v3 to v3.14.0 ([#52](https://github.com/meysam81/oneoff/issues/52)) ([a29d912](https://github.com/meysam81/oneoff/commit/a29d9124d067df137f7f846e12eeb0b2a9203a5e))
+* **deps:** update non-major dependencies ([#77](https://github.com/meysam81/oneoff/issues/77)) ([6436f55](https://github.com/meysam81/oneoff/commit/6436f559ef98b9365042ab5469e750911d27f45c))
+* **deps:** update pre-commit hooks ([#80](https://github.com/meysam81/oneoff/issues/80)) ([f63e748](https://github.com/meysam81/oneoff/commit/f63e74885047b92da6f2b7078c77ffdefc92e998))
+* **deps:** update sigstore/cosign-installer action to v3.10.1 ([#82](https://github.com/meysam81/oneoff/issues/82)) ([2077f59](https://github.com/meysam81/oneoff/commit/2077f59e75d56ea813a60484044bbbe541ed100f))
+* drop the stale npm lockfiles, bun.lock is the one CI installs from ([#84](https://github.com/meysam81/oneoff/issues/84)) ([5a60c6e](https://github.com/meysam81/oneoff/commit/5a60c6e4e55852306870ee588ec8d2cb4684ca67))
+* **release:** drop per-binary signatures, the checksums bundle covers them ([#85](https://github.com/meysam81/oneoff/issues/85)) ([159c321](https://github.com/meysam81/oneoff/commit/159c321ba2055240827794c49f2b67113cc1f77d))
+* **release:** every platform, SBOMs, signed checksums, provenance, brew and nix ([#73](https://github.com/meysam81/oneoff/issues/73)) ([0ed88da](https://github.com/meysam81/oneoff/commit/0ed88dab5d4e7733e34f24e440fae2f8ddb586e1))
+* **store:** render the directory-listing images with `bun run store` ([#76](https://github.com/meysam81/oneoff/issues/76)) ([f33f767](https://github.com/meysam81/oneoff/commit/f33f76775ad0ce04ffb1916a34e3e4a33667c1e0))
+
+
+### Chores
+
+* prepare release 1.1.2 ([5ff55a5](https://github.com/meysam81/oneoff/commit/5ff55a511ba90bf0d478612e8bd9711be0467d61))
+
+
+### CI
+
+* pin actions to commit SHAs, renovate on the shared preset, release-please manifest config ([#60](https://github.com/meysam81/oneoff/issues/60)) ([b8e797f](https://github.com/meysam81/oneoff/commit/b8e797f05280c24ea5c60d9ad02de7601cf82ce5))
+* pin pre-commit hooks and CI tool versions ([#69](https://github.com/meysam81/oneoff/issues/69)) ([0aa5dfe](https://github.com/meysam81/oneoff/commit/0aa5dfe0c370be934b32bb17efd510499fe9a213))
+
+
+### Documentation
+
+* add a security policy ([#72](https://github.com/meysam81/oneoff/issues/72)) ([fa44e95](https://github.com/meysam81/oneoff/commit/fa44e957a4e07a8831be327b6664118353d2dced))
+* rewrite README to match the code, move build notes to CONTRIBUTING ([#71](https://github.com/meysam81/oneoff/issues/71)) ([63a0cbe](https://github.com/meysam81/oneoff/commit/63a0cbedd90b1bc3414ca74d218f516d06a988a8))
+
+
+### Refactoring
+
+* consolidate CreateJobModal and CloneJobModal into JobFormModal ([#46](https://github.com/meysam81/oneoff/issues/46)) ([eb38869](https://github.com/meysam81/oneoff/commit/eb3886932782849d94be06509a9c704487978970))
+
 ## [1.1.1](https://github.com/meysam81/oneoff/compare/v1.1.0...v1.1.1) (2025-11-30)
 
 
